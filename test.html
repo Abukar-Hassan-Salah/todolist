@@ -1,0 +1,41 @@
+<!-- //create javascript file that makes a max and min  function  and using user input to call the functions and display the results in an alert box. -->
+<!DOCTYPE html>`
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Max and Min Functions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen p-4">
+    <div class="bg-white shadow-lg rounded-2xl p-6 w-full max-w-md">
+        <h1 class="text-2xl font-bold mb-4 text-center">Max and Min Functions</h1>
+    
+        <div class="flex flex-col mb-4 gap-4">
+        <input id="num1" type="number" placeholder="Enter first number..." class="border border-gray-300 rounded-lg p-2 focus:outline-none focus:ring focus:ring-blue-300" />
+        <input id="num2" type="number" placeholder="Enter second number..." class="border border-gray-300 rounded-lg p-2 focus:outline-none focus:ring focus:ring-blue-300" />
+        <div class="flex gap-2">
+            <button onclick="showMax()" class="bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-green-600 flex-1">Show Max</button>
+            <button onclick="showMin()" class="bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600 flex-1">Show Min</button>
+        </div>
+        </div>
+    </div>
+    
+    <script>
+        function showMax() {
+        const num1 = parseFloat(document.getElementById('num1').value);
+        const num2 = parseFloat(document.getElementById('num2').value);
+        const max = Math.max(num1, num2);
+        alert('The maximum value is: ' + max);
+        }
+    
+        function showMin() {
+        const num1 = parseFloat(document.getElementById('num1').value);
+        const num2 = parseFloat(document.getElementById('num2').value);
+        const min = Math.min(num1, num2);
+        alert('The minimum value is: ' + min);
+        }
+    </script>
+</body>
+
+</html>
