@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Todo List</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen p-4">
+  <div class="bg-white shadow-lg rounded-2xl p-6 w-full max-w-md">
+    <h1 class="text-2xl font-bold mb-4 text-center">Todo List</h1>
+
+    <div class="flex mb-4 gap-2">
+      <input id="todoInput" type="text" placeholder="Add a new task..." class="flex-1 border border-gray-300 rounded-lg p-2 focus:outline-none focus:ring focus:ring-blue-300" />
+      <button onclick="addTodo()" class="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600">Add</button>
+    </div>
+
+    <ul id="todoList" class="space-y-2"></ul>
+  </div>
+
+  <script>
+    function addTodo() {
+      const input = document.getElementById('todoInput');
+      const text = input.value.trim();
+
+      if (text === '') return;
+
+      const li = document.createElement('li');
+      li.className = 'flex items-center justify-between bg-gray-200 p-2 rounded-lg';
+
+      const span = document.createElement('span');
+      span.textContent = text;
+
+      const btn = document.createElement('button');
+      btn.textContent = '✖';
+      btn.className = 'text-red-500 hover:text-red-700 font-bold';
+      btn.onclick = () => li.remove();
+
+      li.appendChild(span);
+      li.appendChild(btn);
+      document.getElementById('todoList').appendChild(li);
+
+      input.value = '';
+    }
+  </script>
+</body>
+</html>
